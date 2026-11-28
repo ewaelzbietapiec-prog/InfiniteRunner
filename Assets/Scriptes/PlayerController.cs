@@ -1,5 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
+using JetBrains.Annotations;
+using System;
 using UnityEditor.Callbacks;
 using UnityEngine;
 
@@ -61,5 +63,19 @@ public class PlayerController : MonoBehaviour
     {
         RaycastHit2D hit = Physics2D.BoxCast(collider.bounds.center, collider.bounds.size, 0f, Vector2.down, 0.1f, whatIsGround);
         return hit.collider != null;
+    }
+    void PlayerDeath()
+    {
+        GetComponent<Rigidbody2D>().constraints = RigidbodyConstraints2D.FreezeAll;
+        GameManager.instance.GameOver();
+    }
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        Console.WriteLine("Hello world");
+        if (other.CompareTag("Obstacle"))
+        {
+            Console.WriteLine("Hello world1");
+            PlayerDeath();
+        }
     }
 }
